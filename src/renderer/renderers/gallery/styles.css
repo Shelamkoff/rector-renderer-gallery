@@ -13,6 +13,11 @@
   min-height: 0;
 }
 
+.editor-gallery .editor-gallery__item:focus-visible {
+  outline: 2px solid var(--er-focus-ring, Highlight);
+  outline-offset: -3px;
+}
+
 .editor-gallery__item img {
   display: block;
   width: 100%;
@@ -439,18 +444,41 @@
   box-sizing: border-box;
   width: min(92vw, 72rem);
   max-width: none;
-  border: 0;
-  border-radius: .75rem;
+  border: var(--er-dialog-border, 0);
+  border-radius: var(--er-dialog-radius, .75rem);
   padding: 3rem 3.5rem 2rem;
-  background: var(--er-surface, #111);
+  background: var(--er-surface-raised, var(--er-surface, #111));
   color: var(--er-text-1, #fff);
 }
-.editor-gallery__expose {
+.editor-gallery__expose.expose {
   background: var(--er-bg, #191919);
   color: var(--er-text-1, #f0f0f0);
 }
 .editor-gallery__expose .expose__toolbar {
-  background: color-mix(in srgb, var(--er-bg, #191919) 90%, transparent);
+  background: var(--er-surface-raised, color-mix(in srgb, var(--er-bg, #191919) 90%, transparent));
+}
+.editor-gallery__expose .expose__counter {
+  color: var(--er-text-2, #c5c5c5);
+}
+.editor-gallery__expose .expose__autoplay-bar {
+  background: var(--er-accent, #7b93ff);
+}
+.editor-gallery__expose .expose__caption {
+  background: var(--er-bg, #191919);
+  color: var(--er-text-1, #f0f0f0);
+  overflow-wrap: anywhere;
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+.editor-gallery__expose .expose__counter {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 27rem) {
+  .editor-gallery__expose .expose__toolbar { padding-inline: .5rem; gap: .125rem; }
+  .editor-gallery__expose .expose__counter { padding-inline: .25rem; }
+  .editor-gallery__expose .editor-gallery__expose-close { flex-shrink: 0; }
 }
 .editor-gallery__expose :is(.expose__toolbar-btn, .expose__nav) {
   color: var(--er-text-2, #c5c5c5);
@@ -464,6 +492,12 @@
 .editor-gallery__expose :is(.expose__toolbar-btn, .expose__nav)::before {
   background: var(--er-surface-hover, #343434);
 }
+.editor-gallery__expose .editor-gallery__expose-close {
+  width: var(--er-dialog-close-size, 36px);
+  height: var(--er-dialog-close-size, 36px);
+  border-radius: var(--er-control-radius, 50%);
+}
+
 .editor-gallery__expose .editor-gallery__expose-close::before {
   content: none;
 }
@@ -472,9 +506,9 @@
   outline-offset: 2px;
 }
 
-.editor-gallery__lightbox::backdrop { background: rgba(0, 0, 0, .8); }
+.editor-gallery__lightbox::backdrop { background: var(--er-overlay, rgba(0, 0, 0, .8)); }
 .editor-gallery__lightbox-image { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
-.editor-gallery__lightbox-caption { margin: .75rem 0 0; text-align: center; }
+.editor-gallery__lightbox-caption { overflow-wrap: anywhere; margin: .75rem 0 0; text-align: center; }
 .editor-gallery__lightbox-close, .editor-gallery__lightbox-prev, .editor-gallery__lightbox-next {
   position: absolute; border: 0; background: rgba(0, 0, 0, .55); color: #fff; cursor: pointer;
 }
@@ -483,10 +517,10 @@
   inset-inline-end: .5rem;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--er-dialog-close-size, 2.25rem);
+  height: var(--er-dialog-close-size, 2.25rem);
   padding: 0;
-  border-radius: .375rem;
+  border-radius: var(--er-control-radius, .375rem);
   background: transparent;
   color: var(--er-text-2, #c5c5c5);
   font: 1.5rem/1 system-ui, sans-serif;
@@ -501,7 +535,7 @@
 .editor-gallery__lightbox-prev { left: .5rem; }
 .editor-gallery__lightbox-next { right: .5rem; }
 .editor-gallery__lightbox-viewport { overflow: auto; max-height: 78vh; }
-.editor-gallery__lightbox-surface:fullscreen { box-sizing: border-box; position: relative; width: 100%; height: 100%; padding: 3rem 3.5rem 2rem; overflow: auto; background: var(--er-surface, #111); color: var(--er-text, #fff); }
+.editor-gallery__lightbox-surface:fullscreen { box-sizing: border-box; position: relative; width: 100%; height: 100%; padding: 3rem 3.5rem 2rem; overflow: auto; background: var(--er-surface-raised, var(--er-surface, #111)); color: var(--er-text, var(--er-text-1, #fff)); }
 .editor-gallery__lightbox-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
 .editor-gallery__lightbox-toolbar button, .editor-gallery__lightbox-toolbar a { color: inherit; background: transparent; border: 1px solid currentColor; padding: .25rem .5rem; cursor: pointer; font: inherit; }
 .editor-gallery__lightbox-thumbnails { display: flex; gap: .5rem; margin-top: .75rem; overflow-x: auto; }
