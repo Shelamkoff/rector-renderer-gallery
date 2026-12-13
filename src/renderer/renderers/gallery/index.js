@@ -33,8 +33,8 @@ const viewerThemeProperties = [
 /**
  * Create the gallery renderer and own image notifications and opened viewers.
  * @param {string} classPrefix
- * @param {Record<string, import('../../../shared/localeTypes').LocaleValue>} locale
- * @returns {import('../../runtimeTypes.js').BlockRendererDefinition<import('../../../shared/blockDataTypes.js').GalleryBlock>}
+ * @param {Record<string, import('@shelamkoff/rector-model/shared/localeTypes.js').LocaleValue>} locale
+ * @returns {import('@shelamkoff/rector-model/renderer/runtimeTypes.js').BlockRendererDefinition<import('@shelamkoff/rector-model/shared/blockDataTypes.js').GalleryBlock>}
  */
 export function createGalleryRenderer(classPrefix, locale) {
   /** @type {WeakMap<HTMLElement, Set<{ destroy(): void }>>} */
@@ -47,9 +47,9 @@ export function createGalleryRenderer(classPrefix, locale) {
     styles: [styles, exposeStyles],
 
     /**
-     * @param {import('../../../shared/blockDataTypes.js').GalleryBlock} block
-     * @param {import('../../runtimeTypes.js').InlineParser} parseInline
-     * @param {import('../../runtimeTypes.js').RendererContext} context
+     * @param {import('@shelamkoff/rector-model/shared/blockDataTypes.js').GalleryBlock} block
+     * @param {import('@shelamkoff/rector-model/renderer/runtimeTypes.js').InlineParser} parseInline
+     * @param {import('@shelamkoff/rector-model/renderer/runtimeTypes.js').RendererContext} context
      * @returns {HTMLElement}
      */
     render(block, parseInline, context = { ownerDocument: globalThis.document }) {
@@ -324,7 +324,7 @@ function thumbnailLabel(open, index, caption) {
  * @param {(suffix: string) => string} className
  * @param {Record<string,string>} labels
  * @param {() => void} onClose
- * @param {import('../../../shared/blockDataTypes.js').GalleryOptions} [options]
+ * @param {import('@shelamkoff/rector-model/shared/blockDataTypes.js').GalleryOptions} [options]
  * @returns {{ destroy(): void }}
  */
 function openOwnedGalleryDialog(owner, images, startIndex, className, labels, onClose, options = {}) {
@@ -553,7 +553,7 @@ function createOverflow(count, classPrefix, ownerDocument) {
 
 /**
  * @param {HTMLElement} container
- * @param {import('../../../shared/blockDataTypes.js').GalleryStyles} styles
+ * @param {import('@shelamkoff/rector-model/shared/blockDataTypes.js').GalleryStyles} styles
  * @param {string} classPrefix
  * @returns {void}
  */
